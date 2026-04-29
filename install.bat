@@ -15,14 +15,19 @@ exit /b
 :main
 call :print_line
 echo.
-echo       ██╗     ██╗   ██╗ ██████╗ ██╗  ██╗████████╗
-echo       ██║     ██║   ██║ ██╔══██╗██║  ██║╚══██╔══╝
-echo       ██║     ██║   ██║ ██████╔╝███████║   ██║
-echo       ██║     ██║   ██║ ██╔══██╗██╔══██║   ██║
-echo       ███████╗╚██████╔╝ ██║  ██║██║  ██║   ██║
-echo       ╚══════╝ ╚═════╝  ╚═╝  ╚═╝╚═╝  ╚═╝   ╚═╝
+echo   _____         _     ____  _       _ _        _
+echo   ^|_   _^|__  ___^| ^|_  ^|  _ \^) __ _(_^) ^|_ ^__ _^| ^|
+echo    ^| ^|/ _ \/ __^| __^| ^| ^|^| ^| ^| ^| ^|/ _` ^| ^| __/ _` ^| ^|
+echo    ^| ^|  __/\__ \ ^|_  ^| ^|_^| ^| ^| ^|(^|_^| ^| ^| ^|^| ^(_^| ^| ^|
+echo    ^|_^\__^\___^|___/\__^| ^|____/^|_^\__,_^|_^\__\__,_^|_^|
+echo                               ^|___/
+echo    _   _
+echo   ^| ^| ^| ^|_   _ _ __ ___   __ _ _ __
+echo   ^| ^|_^| ^| ^| ^| ^| '_ ` _ \ / _` ^| '_ \
+echo   ^|  _  ^| ^|_^| ^| ^| ^| ^| ^| ^| (_^) ^| ^| ^| ^|
+echo   ^|_^| ^|_^\__,^|_^| ^|_^| ^|_^\__,^|_^| ^|_^|
 echo.
-echo                  Agent 安装脚本 v1.0
+echo                  Test Digital Human
 echo.
 call :print_line
 echo.
@@ -92,7 +97,7 @@ for /d %%d in (".\agents\*") do (
     echo  │  ▶ 创建 Agent: !folder!
     echo  │  ↳ 执行 openclaw agents add 命令...
 
-    call openclaw agents add !folder! --workspace ~/.openclaw/agents/!folder! >nul 2>&1
+    call openclaw agents add !folder! --workspace %USERPROFILE%\.openclaw\agents\!folder!\workspace >nul 2>&1
     if !errorlevel! equ 0 (
         echo  │  ✓ Agent 创建成功
         set /a success_count+=1
@@ -103,7 +108,8 @@ for /d %%d in (".\agents\*") do (
 
     REM 复制所有文件到 agent 工作目录
     echo  │  ↳ 复制所有文件到 agent 工作目录...
-    xcopy /s /e ".\agents\!folder!\*" "%USERPROFILE%\.openclaw\agents\!folder!\" /Y >nul 2>&1
+    if not exist "%USERPROFILE%\.openclaw\agents\!folder!\workspace\" mkdir "%USERPROFILE%\.openclaw\agents\!folder!\workspace\"
+    xcopy /s /e ".\agents\!folder!\*" "%USERPROFILE%\.openclaw\agents\!folder!\workspace\" /Y >nul 2>&1
     if !errorlevel! equ 0 (
         echo  │  ✓ 文件复制完成
     ) else (
@@ -116,7 +122,8 @@ for /d %%d in (".\agents\*") do (
     REM 拷贝 skills
     if exist ".\agents\!folder!\skills\" (
         echo  │  ↳ 复制 skills 目录...
-        xcopy ".\agents\!folder!\skills\" "%USERPROFILE%\.openclaw\agents\!folder!\skills\" /E /I /Y /R >nul 2>&1
+        if not exist "%USERPROFILE%\.openclaw\agents\!folder!\workspace\skills\" mkdir "%USERPROFILE%\.openclaw\agents\!folder!\workspace\skills\"
+        xcopy ".\agents\!folder!\skills\" "%USERPROFILE%\.openclaw\agents\!folder!\workspace\skills\" /E /I /Y /R >nul 2>&1
         echo  │  ✓ skills 复制完成
     )
 
@@ -132,7 +139,7 @@ echo.
 
 set "source=.\skills"
 set "destination=%USERPROFILE%\.openclaw\skills"
-set "linux_dest=%destination:\=\\%"
+set "linux_dest=%destination:\=\%"
 
 echo  ↳ 配置 skills 目录...
 call openclaw config set skills.load.extraDirs ["%linux_dest%"] --strict-json >nul 2>&1
@@ -148,8 +155,8 @@ echo.
 REM ===== 配置 pip 源 =====
 echo  ▶ 配置 pip 镜像源...
 echo.
-call python -m pip config set global.index-url https://mirrors.tools.huawei.com/pypi/simple >nul 2>&1
-call python -m pip config set install.trusted-host mirrors.tools.huawei.com >nul 2>&1
+call python -m pip config set global.index-url https://mirrors.aliyun.com/pypi/simple/ >nul 2>&1
+call python -m pip config set install.trusted-host mirrors.aliyun.com >nul 2>&1
 echo  ✓ pip 镜像配置完成
 echo.
 
