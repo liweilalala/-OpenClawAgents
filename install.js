@@ -33,8 +33,8 @@ function exec(cmd, silent = true) {
 
 function readLine(question) {
     return new Promise((resolve) => {
-        const { Readline } = require('readline');
-        const rl = Readline.createInterface({ input: process.stdin, output: process.stdout });
+        const readline = require('readline');
+        const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
         rl.question(question, (answer) => {
             rl.close();
             resolve(answer.trim());
