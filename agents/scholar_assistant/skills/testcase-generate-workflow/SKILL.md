@@ -29,7 +29,7 @@ description: "自动化测试用例生成工作流。输入设计文档(Word/Mar
       │
       └─ 分支2: 实现原子能力测试用例
           ├─ 2.2.1 implementation-atomic-capability-extractor
-          ├─ 2.2.2 atomic-ibo-filler
+          ├─ 2.2.2 interface-ibo-filler
           ├─ 2.2.3 interface-testpoint-generation
           └─ 2.2.4 testpoint-to-testcase
 ```
@@ -226,7 +226,7 @@ Task(description="步骤2.1.4: 逻辑测试用例生成",
 | 步骤 | 输入 | 处理 | 输出 |
 |------|------|------|------|
 | 2.2.1 | doc.md | implementation-atomic-capability-extractor skill | implementation_atomic.json |
-| 2.2.2 | doc.md, implementation_atomic.json | atomic-ibo-filler skill | implementation_atomic_ibo.json |
+| 2.2.2 | doc.md, implementation_atomic.json | interface-ibo-filler skill | implementation_atomic_ibo.json |
 | 2.2.3 | implementation_atomic_ibo.json, l3_rules.json | interface-testpoint-generation skill | interface_testpoint.json |
 | 2.2.4 | interface_testpoint.json | testpoint-to-testcase skill | interface_testcase.json |
 
@@ -237,7 +237,7 @@ Task(description="步骤2.2.1: 实现原子能力提取",
      subagent_type="test_designer")
 
 Task(description="步骤2.2.2: 实现原子能力IBO填充",
-     prompt="使用 atomic-ibo-filler skill 处理 {任务ID}/doc.md 和 implementation_atomic.json，输出 implementation_atomic_ibo.json",
+     prompt="使用 interface-ibo-filler skill 处理 {任务ID}/doc.md 和 implementation_atomic.json，输出 implementation_atomic_ibo.json",
      subagent_type="test_designer")
 
 Task(description="步骤2.2.3: 接口测试点生成",
@@ -376,6 +376,6 @@ Task(description="分支2: 实现原子能力测试用例", prompt="...", subage
 | 2.1.2 | feature-atomic-ibo-filler | 特性原子能力IBO填充 |
 | 2.1.3 | feature-tree-testpoint-generation | 特性测试点生成 |
 | 2.2.1 | implementation-atomic-capability-extractor | 实现原子能力提取 |
-| 2.2.2 | atomic-ibo-filler | 实现原子能力IBO填充 |
+| 2.2.2 | interface-ibo-filler | 实现原子能力IBO填充 |
 | 2.2.3 | interface-testpoint-generation | 接口测试点生成 |
 | 2.1.4 / 2.2.4 | testpoint-to-testcase | 测试点转测试用例 |
