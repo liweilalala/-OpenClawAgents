@@ -8,6 +8,13 @@ function printLine() {
     console.log(' ════════════════════════════════════════════════════════════');
 }
 
+function centerText(text, width) {
+    const textLen = [...text].length;
+    const padding = width - textLen;
+    const leftPad = Math.floor(padding / 2);
+    return ' '.repeat(leftPad) + text + ' '.repeat(padding - leftPad);
+}
+
 function log(msg, color = 'white') {
     const colors = {
         green: '\x1b[32m',
@@ -117,8 +124,8 @@ async function main() {
     }
 
     log('  ┌─────────────────────────────────────────────────────────┐', 'yellow');
-    log(`  │                   检测到 ${agentCount} 个 Agent 目录                   │`, 'yellow');
-    log('  └─────────────────────────────────────────────────────────┘', 'yellow');
+log(`  │${centerText(`检测到 ${agentCount} 个 Agent 目录`, 57)}│`, 'yellow');
+log('  └─────────────────────────────────────────────────────────┘', 'yellow');
     console.log('');
 
     // ===== 交互提示 =====
