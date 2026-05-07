@@ -225,27 +225,27 @@ Task(description="步骤2.1.4: 逻辑测试用例生成",
 
 | 步骤 | 输入 | 处理 | 输出 |
 |------|------|------|------|
-| 2.2.1 | doc.md | implementation-atomic-capability-extractor skill | implementation_atomic.json |
+| 2.2.1 | doc.md | implementation-atomic-capability-extractor skill | 实现原子能力和接口的json文件 implementation_atomic.json |
 | 2.2.2 | doc.md, implementation_atomic.json | interface-ibo-filler skill | implementation_atomic_ibo.json |
-| 2.2.3 | implementation_atomic_ibo.json, l3_rules.json | interface-testpoint-generation skill | interface_testpoint.json |
+| 2.2.3 | implementation_atomic_ibo.json, l3_rules.json | interface-testpoint-generation skill | 处理实现原子能力填充结果和规则提取结果，输出interface_testpoint.json |
 | 2.2.4 | interface_testpoint.json | testpoint-to-testcase skill | interface_testcase.json |
 
 **Task 调用**：
 ```
 Task(description="步骤2.2.1: 实现原子能力提取",
-     prompt="使用 implementation-atomic-capability-extractor skill 处理 {任务ID}/doc.md，输出 implementation_atomic.json",
+     prompt="使用 implementation-atomic-capability-extractor skill 处理 {任务ID}/doc.md，生成实现原子能力和接口的json文件 {任务ID}/implementation_atomic.json",
      subagent_type="test_designer")
 
 Task(description="步骤2.2.2: 实现原子能力IBO填充",
-     prompt="使用 interface-ibo-filler skill 处理 {任务ID}/doc.md 和 implementation_atomic.json，输出 implementation_atomic_ibo.json",
+     prompt="使用 interface-ibo-filler skill 处理 {任务ID}/doc.md 和 {任务ID}/implementation_atomic.json，生成 {任务ID}/implementation_atomic_ibo.json",
      subagent_type="test_designer")
 
 Task(description="步骤2.2.3: 接口测试点生成",
-     prompt="使用 interface-testpoint-generation skill 处理 {任务ID}/implementation_atomic_ibo.json 和 l3_rules.json，输出 interface_testpoint.json",
+     prompt="使用 interface-testpoint-generation skill 处理实现原子能力填充结果 {任务ID}/implementation_atomic_ibo.json 和规则提取结果 {任务ID}/l3_rules.json，输出 {任务ID}/interface_testpoint.json",
      subagent_type="test_designer")
 
 Task(description="步骤2.2.4: 接口测试用例生成",
-     prompt="使用 testpoint-to-testcase skill 处理 {任务ID}/interface_testpoint.json，输出 interface_testcase.json",
+     prompt="执行 testpoint-to-testcase skill 处理 {任务ID}/interface_testpoint.json，得到 {任务ID}/interface_testcase.json",
      subagent_type="test_designer")
 ```
 
